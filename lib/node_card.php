@@ -1,0 +1,5 @@
+<?php // Card for a services-tree node; expects $s (row) and $conn. Services get an "اطلب الآن" button that pre-fills the request form.
+$isCat=$s['node_type']==='category';$cnt=$isCat?count(svc_children($conn,(int)$s['id'])):0;$live=svc_published_chain((int)$s['id'],svc_all($conn)); ?>
+<div class="card node-card<?= $s['status']!=='published'?' is-draft':'' ?>"><a class="node-main" href="<?= e(svc_url($s)) ?>"><?= pub_badge($s['status']) ?><?= icon_html($s) ?><h3><?= e($s['title']) ?></h3><p class="muted"><?= nl2br(e($s['description'])) ?></p></a>
+<div class="node-foot"><?php if($isCat): ?><a class="more" href="<?= e(svc_url($s)) ?>"><?= $cnt ? $cnt.' خدمة' : 'قريبًا' ?> <?= lc('arrow-left',14) ?></a>
+<?php else: ?><span class="price"><?= ($s['price']??'')!=='' ? lc('banknote',15).' '.e($s['price']) : '' ?></span><?php if($live): ?><a class="btn small" href="new_request.php?service=<?= (int)$s['id'] ?>">اطلب الآن</a><?php else: ?><span class="muted">غير منشورة</span><?php endif; ?><?php endif; ?></div></div>
